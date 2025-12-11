@@ -42,11 +42,11 @@ console.log(getLetterGrade(65)); // This should print "Your grade is: F"
 
 **Part A:**
 
-Your response...
+Each function creates its own scope and variables declared inside a function only exist within that function. In this case the variable letter can only exist inside the function getLetterGrade and cannot be accessed by the outer scope.
 
 **Part B:**
 
-Your response...
+To fix this issue, you would need to replace return "Your grade is: " + letter with console.log(getLetterGrade) so that the variable letter can be accessed inside the function's scope.
 
 ---
 
@@ -69,11 +69,11 @@ console.log(originalSettings.volume);
 
 **Part A:**
 
-Your response...
+75 will be logged to the console. This happens because originalSettings and newSettings both reference the exact same object in memory. When you change newSettings, you’re also changing originalSettings because they point to the same place.
 
 **Part B:**
 
-Your response...
+To prevent this, you need to make a true copy of the object instead of referencing it. You can do this using the spread operator ({ ...originalSettings }).
 
 **Corrected Code:**
 
@@ -83,9 +83,13 @@ const originalSettings = { volume: 50, brightness: 80 };
 const newSettings = originalSettings;
 newSettings.volume = 75;
 console.log(originalSettings.volume);
-```
 
----
+
+const originalSettings = { volume: 50, brightness: 80 };
+const newSettings = { ...originalSettings };
+newSettings.volume = 75;
+console.log(originalSettings.volume);
+```
 
 ## Prompt 3
 
@@ -110,4 +114,6 @@ Walk through what happens in the first iteration of filter:
 
 ### Response 3
 
-Your response...
+Product represents every property that is currently inside the object of arrrays. When we use filter, a property that is dependent on a certain condition is looked for when we iterate through the object. Then, whatever arrays that pass the test are returned inside a new array to not mutate the original.
+
+In this case, the condition is for the inStock property to be true, so the new array {Laptop, Watch, Tablet} would be returned.
